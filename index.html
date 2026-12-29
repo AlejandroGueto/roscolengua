@@ -6,7 +6,7 @@
     <title>Rosco Repaso | Lengua y Literatura 1º Bachillerato</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -92,7 +92,7 @@
             50% { transform: translateX(8px); }
             75% { transform: translateX(-8px); }
         }
-        
+
         .animate-shake { animation: shake 0.4s ease-in-out; }
 
         .glass-panel {
@@ -113,6 +113,25 @@
         ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
     </style>
+    <style>
+        :is(a[href],button,input,textarea,select,summary,[tabindex],[role="button"]):focus-visible {
+            outline: 3px solid #0e7490 !important;
+            outline-offset: 3px;
+            box-shadow: 0 0 0 3px #fff !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        @supports (height: 100dvh) {
+            .h-screen { height: 100dvh; }
+            .min-h-screen { min-height: 100dvh; }
+        }
+    </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -124,7 +143,7 @@
                 Rosco Repaso
             </h1>
             <h2 class="text-xl md:text-2xl text-blue-200 font-medium mb-8">Lengua y Literatura · 1º Bachillerato</h2>
-            
+
             <div class="text-left bg-slate-800/50 p-6 rounded-2xl mb-10 text-slate-300 border border-slate-700/50">
                 <h3 class="text-blue-400 font-bold mb-3 uppercase tracking-wider text-sm">Reglas del Torneo</h3>
                 <ul class="space-y-3 text-sm md:text-base">
@@ -143,7 +162,7 @@
     </div>
 
     <div id="game-screen" class="hidden relative z-10 min-h-screen flex-col items-center py-6 px-4 w-full bg-gradient-to-b from-slate-900 to-[#0a0f1a]">
-        
+
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-6xl mb-8 px-2">
             <div id="team-0" class="glass-panel flex flex-col items-center rounded-2xl p-4 border-2 transition-all duration-300">
                 <span class="text-blue-400 font-bold uppercase text-xs mb-2">Equipo 1</span>
@@ -164,7 +183,7 @@
         </div>
 
         <div class="flex flex-col lg:flex-row items-center justify-center w-full max-w-6xl gap-10 xl:gap-20">
-            
+
             <div class="rosco-wrapper flex items-center justify-center">
                 <div id="timer-container" class="absolute z-10 flex flex-col items-center justify-center bg-slate-900/90 rounded-full w-24 h-24 md:w-32 md:h-32 border-4 border-blue-500/50 shadow-[0_0_30px_rgba(59,130,246,0.3)] backdrop-blur-md transition-colors">
                     <span id="timer" class="text-4xl md:text-5xl font-black text-white">600</span>
@@ -183,15 +202,15 @@
                     <span id="question-letter" class="text-5xl font-black text-white">A</span>
                     <span id="question-type" class="text-blue-300 font-bold uppercase text-sm bg-blue-900/40 px-3 py-1 rounded-lg"></span>
                 </div>
-                
+
                 <p id="question-text" class="text-xl md:text-2xl text-slate-100 mb-4 min-h-[100px] font-medium leading-relaxed"></p>
-                
+
                 <div id="hint-display" class="hidden text-purple-300 font-medium text-sm bg-purple-900/30 p-4 rounded-xl border border-purple-500/30 mb-6 transition-all duration-300 shadow-inner"></div>
-                
+
                 <div id="input-container" class="flex flex-col gap-4">
-                    <input type="text" id="answer-input" autocomplete="off" placeholder="Respuesta..." 
+                    <input type="text" id="answer-input" autocomplete="off" placeholder="Respuesta..."
                         class="bg-slate-800 border-2 border-blue-500/40 text-white w-full rounded-2xl px-5 py-4 text-xl md:text-2xl text-center font-bold outline-none focus:border-blue-500">
-                    
+
                     <div class="flex gap-2 mt-2">
                         <button onclick="Game.checkAnswer()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 md:py-4 rounded-xl shadow-lg text-sm md:text-base transition-colors">
                             Comprobar
@@ -210,7 +229,7 @@
 
     <div id="explanation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/95 backdrop-blur-sm p-4 transition-opacity duration-300 opacity-0">
         <div id="modal-panel" class="bg-slate-800 border-2 rounded-3xl max-w-3xl w-full shadow-2xl flex flex-col max-h-[90vh] transform scale-95 transition-transform duration-300">
-            
+
             <div id="modal-header" class="p-6 text-center border-b flex-shrink-0">
                 <h2 id="modal-title" class="text-3xl font-black uppercase text-white mb-2">Resultado</h2>
                 <p class="text-slate-300 text-lg">La respuesta correcta era: <strong id="modal-answer" class="text-white text-xl ml-2 bg-black/30 px-3 py-1 rounded-lg"></strong></p>
@@ -323,14 +342,14 @@
             tick() { this.play(800, 'square', 0.05, 0.1); },
             pass() { this.play(300, 'sine', 0.3, 0.4); setTimeout(()=>this.play(400, 'sine', 0.4, 0.4), 100); },
             hint() { this.play(6000, 'sine', 0.3, 0.3); },
-            correct() { 
-                this.play(523.25, 'triangle', 0.2, 0.5); 
-                setTimeout(()=>this.play(659.25, 'triangle', 0.2, 0.5), 100); 
-                setTimeout(()=>this.play(783.99, 'triangle', 0.4, 0.5), 200); 
+            correct() {
+                this.play(523.25, 'triangle', 0.2, 0.5);
+                setTimeout(()=>this.play(659.25, 'triangle', 0.2, 0.5), 100);
+                setTimeout(()=>this.play(783.99, 'triangle', 0.4, 0.5), 200);
             },
-            wrong() { 
-                this.play(200, 'sawtooth', 0.4, 0.5); 
-                setTimeout(()=>this.play(150, 'sawtooth', 0.6, 0.6), 150); 
+            wrong() {
+                this.play(200, 'sawtooth', 0.4, 0.5);
+                setTimeout(()=>this.play(150, 'sawtooth', 0.6, 0.6), 150);
             },
             win() {
                 [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
@@ -391,7 +410,7 @@
                 try {
                     AudioFX.init();
                     FX.init();
-                    
+
                     // Se genera el banco de preguntas base
                     const baseQuestions = Object.keys(QUESTION_POOL).map(letter => {
                         const letterPool = QUESTION_POOL[letter];
@@ -408,8 +427,8 @@
 
                     this.currentTeam = 0;
                     this.time = 1800;
-                    this.modalOpen = false;
-                    
+                    this.modalOpen = this.closing = false;
+
                     document.getElementById('start-screen').style.display = 'none';
                     const gameScreen = document.getElementById('game-screen');
                     gameScreen.classList.remove('hidden');
@@ -417,8 +436,9 @@
 
                     this.renderRosco();
                     this.updateUI();
-                    
-                    this.isActive = true;
+
+                    this.timeLeftMs = this.time * 1000;
+                this.isActive = true;
                     this.loadQuestion();
                     this.resumeTimer();
                 } catch(e) {
@@ -429,10 +449,10 @@
             renderRosco() {
                 const container = document.getElementById('rosco-letters');
                 container.innerHTML = '';
-                
+
                 const num = this.teams[0].letters.length;
                 const isMobile = window.innerWidth < 768;
-                const radius = isMobile ? 140 : 180; 
+                const radius = isMobile ? 140 : 180;
 
                 // Creamos los elementos DOM una sola vez
                 for(let i = 0; i < num; i++) {
@@ -448,7 +468,7 @@
             updateUI() {
                 const timerEl = document.getElementById('timer');
                 if (timerEl) timerEl.innerText = this.time;
-                
+
                 const timerContainer = document.getElementById('timer-container');
                 if(this.time <= 15 && timerContainer && timerEl) {
                     timerContainer.classList.add('border-red-500', 'shadow-[0_0_40px_rgba(239,68,68,0.6)]');
@@ -461,7 +481,7 @@
                 this.teams.forEach((t, i) => {
                     const scoreEl = document.getElementById(`score-${i}`);
                     if(scoreEl) scoreEl.innerText = t.score;
-                    
+
                     const card = document.getElementById(`team-${i}`);
                     if(card) {
                         card.className = 'glass-panel flex flex-col items-center rounded-2xl p-4 border-2 transition-all duration-300';
@@ -477,7 +497,7 @@
                 const t = this.teams[this.currentTeam];
                 const ind = document.getElementById('current-team-indicator');
                 if(ind) ind.className = `inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase border shadow-lg transition-all ${t.colorClasses}`;
-                
+
                 const nameDisplay = document.getElementById('team-name-display');
                 if(nameDisplay) nameDisplay.innerText = `Turno: ${t.name}`;
 
@@ -494,27 +514,27 @@
 
             loadQuestion() {
                 if(!this.isActive) return;
-                
+
                 const hintContainer = document.getElementById('hint-display');
                 if(hintContainer) {
                     hintContainer.classList.add('hidden');
                     hintContainer.innerText = '';
                 }
-                
+
                 const t = this.teams[this.currentTeam];
                 const q = t.letters[t.currentQIndex];
-                
+
                 document.getElementById('question-letter').innerText = q.letter;
                 document.getElementById('question-type').innerText = q.type;
                 document.getElementById('question-text').innerText = q.question;
-                
+
                 const input = document.getElementById('answer-input');
                 if(input) {
                     input.value = '';
                     setTimeout(() => input.focus(), 50);
                 }
             },
-            
+
             showHint() {
                 if (!this.isActive || this.modalOpen) return;
                 const hintContainer = document.getElementById('hint-display');
@@ -524,7 +544,7 @@
                     hintContainer.innerHTML = `<strong>💡 Pista:</strong> ${q.hint}`;
                     hintContainer.classList.remove('hidden');
                     AudioFX.hint();
-                    
+
                     const input = document.getElementById('answer-input');
                     if(input) input.focus();
                 }
@@ -536,12 +556,13 @@
                 const val = input.value.trim();
                 if(!val) return;
 
-                this.pauseTimer(); 
-                
-                const normalizedInput = val.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                this.pauseTimer();
+                if (!this.timeLeftMs) return this.endGame();
+
+                const normalizedInput = val.trim().toLowerCase().normalize("NFD").replace(/n\u0303/g, "ñ").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
                 const t = this.teams[this.currentTeam];
                 const q = t.letters[t.currentQIndex];
-                const isCorrect = q.answers.some(a => a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === normalizedInput);
+                const isCorrect = q.answers.some(a => a.trim().toLowerCase().normalize("NFD").replace(/n\u0303/g, "ñ").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ") === normalizedInput);
 
                 if(isCorrect) {
                     q.status = 'correct';
@@ -562,6 +583,8 @@
             pasapalabra() {
                 if (!this.isActive || this.modalOpen) return;
                 AudioFX.pass();
+                const team = this.teams[this.currentTeam];
+                team.currentQIndex = (team.currentQIndex + 1) % team.letters.length;
                 this.advanceQuestion(true); // El true indica que forzamos salto de turno
             },
 
@@ -569,10 +592,10 @@
                 this.modalOpen = true;
                 const modal = document.getElementById('explanation-modal');
                 const panel = document.getElementById('modal-panel');
-                
+
                 const header = document.getElementById('modal-header');
                 const title = document.getElementById('modal-title');
-                
+
                 if(isCorrect) {
                     header.className = "p-6 text-center border-b border-emerald-500/30 bg-emerald-900/20 flex-shrink-0";
                     title.innerText = "¡Respuesta Correcta!";
@@ -596,17 +619,18 @@
             },
 
             closeExplanation() {
-                if(!this.modalOpen) return;
+                if (!this.modalOpen || this.closing) return;
+                this.closing = true;
                 const modal = document.getElementById('explanation-modal');
                 const panel = document.getElementById('modal-panel');
-                
+
                 modal.classList.add('opacity-0');
                 panel.classList.add('scale-95');
-                
+
                 setTimeout(() => {
                     modal.classList.add('hidden');
-                    this.modalOpen = false;
-                    
+                    this.modalOpen = this.closing = false;
+
                     const t = this.teams[this.currentTeam];
                     if(t.letters[t.currentQIndex].status === 'incorrect') {
                         this.advanceQuestion(true); // Cambiar turno si ha fallado
@@ -640,10 +664,10 @@
 
                 this.currentTeam = nextTeamIndex;
                 const t = this.teams[this.currentTeam];
-                
+
                 let foundPending = false;
                 let startSearch = (t.currentQIndex + (switchTurn ? 0 : 1)) % t.letters.length;
-                
+
                 for (let i = 0; i < t.letters.length; i++) {
                     let checkIdx = (startSearch + i) % t.letters.length;
                     if (t.letters[checkIdx].status === 'pending') {
@@ -664,16 +688,20 @@
 
             pauseTimer() {
                 clearInterval(this.timerInterval);
+                this.timeLeftMs = Math.max(0, this.deadline - Date.now());
             },
 
             resumeTimer() {
-                if(!this.isActive) return;
+                if (!this.isActive) return;
                 clearInterval(this.timerInterval);
+                this.deadline = Date.now() + this.timeLeftMs;
                 this.timerInterval = setInterval(() => {
-                    this.time--;
+                    const remaining = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000));
+                    if (remaining === this.time) return;
+                    this.time = remaining;
                     this.updateUI();
-                    if(this.time <= 0) this.endGame();
-                }, 1000);
+                    if (!remaining) this.endGame();
+                }, 200);
             },
 
             endGame() {
@@ -683,13 +711,13 @@
 
                 document.getElementById('game-screen').classList.add('hidden');
                 document.getElementById('game-screen').classList.remove('flex');
-                
+
                 const endScreen = document.getElementById('end-screen');
                 endScreen.classList.remove('hidden');
                 endScreen.classList.add('flex');
 
                 const sorted = [...this.teams].sort((a,b) => b.score - a.score);
-                
+
                 const podiumHTML = sorted.map((t, i) => `
                     <div class="glass-panel p-5 rounded-2xl border-l-4 border-current ${t.colorClasses} flex justify-between items-center ${i===0 ? 'scale-105 shadow-xl' : 'opacity-80 scale-95'}">
                         <span class="text-xl font-bold">${i+1}º - ${t.name}</span>
@@ -698,7 +726,7 @@
                 `).join('');
 
                 document.getElementById('podium-container').innerHTML = podiumHTML;
-                
+
                 const msg = document.getElementById('end-message');
                 if(sorted[0].score === sorted[1]?.score) {
                     msg.innerHTML = "¡EMPATE TÉCNICO en cabeza!";
@@ -713,13 +741,14 @@
         // ATAJOS DE TECLADO
         document.addEventListener('keydown', (e) => {
             if(!Game.isActive) return;
+            if (e.isComposing || e.repeat || e.target.closest('button')) return;
 
             if(Game.modalOpen) {
                 if(e.key === 'Enter') {
                     e.preventDefault();
                     Game.closeExplanation();
                 }
-                return; 
+                return;
             }
 
             const input = document.getElementById('answer-input');
@@ -729,7 +758,7 @@
                 Game.checkAnswer();
             } else if (e.code === 'Space') {
                 if(input && input.value.trim() === '') {
-                    e.preventDefault(); 
+                    e.preventDefault();
                     Game.pasapalabra();
                 }
             }
